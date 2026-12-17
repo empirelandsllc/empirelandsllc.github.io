@@ -204,13 +204,16 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px 24px}
     if(form.elements['website'].value){success();return;}
     if(!name){showErr('Please enter your first name.');return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('Please enter a valid email address.');return;}
+    var sms=document.getElementById('f-sms').checked,phone=form.elements['fields[phone]'].value.trim();
+    if(sms&&phone.replace(/\D/g,'').length<10){showErr('Please add your phone number so I can text you, or uncheck the text box.');return;}
     var data=new FormData(form);data.delete('website');
+    if(sms){data.append('fields[sms_consent]','Yes - '+new Date().toISOString()+' - join page checkbox');}
     btn.disabled=true;btn.textContent='Sending...';
     fetch(form.action,{method:'POST',body:data})
       .then(function(r){return r.json().catch(function(){return {success:r.ok};});})
       .then(function(j){
         if(j&&j.success===false){btn.disabled=false;btn.textContent='Send me land deals';showErr('Something went wrong. Please check your details and try again.');}
-        else{success();}
+        else{if(window.elTrack)elTrack('signup');success();}
       })
       .catch(function(){
         fetch(form.action,{method:'POST',body:data,mode:'no-cors'}).then(success).catch(function(){
@@ -221,6 +224,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px 24px}
   });
 })();
 </script>
+<script src="/click/track.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "beff3cc3fc2e4fa99ac94e5bb295e643"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
