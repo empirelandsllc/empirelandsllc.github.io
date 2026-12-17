@@ -161,7 +161,7 @@
   <div class="layout">
     <div class="gal">
       <div class="gallery-main">
-        <img id="mainImg" src="/images/1796243955382_image.png" alt="Wooded homesite on the two adjoining lots">
+        <img id="mainImg" fetchpriority="high" src="/images/saginaw-circle-lots-32-33/1.webp" alt="Wooded homesite on the two adjoining lots">
         <button class="gnav prev" id="prevBtn" aria-label="Previous photo">‹</button>
         <button class="gnav next" id="nextBtn" aria-label="Next photo">›</button>
         <span class="gcount" id="gcount">1 / 12</span>
@@ -308,18 +308,18 @@
 
 <script>
 const photos = [
-  {src:"1796243955382_image.png", alt:"Wooded homesite on the two adjoining lots"},
-  {src:"Copy%20of%20IMG_0560.jpg", alt:"Open wooded homesite on Saginaw Circle"},
-  {src:"Copy%20of%20GoogleEarth_1.jpg", alt:"Aerial map: the two lots on Saginaw Circle near the lake"},
-  {src:"Copy%20of%20GoogleEarth_2.jpg", alt:"3D aerial view: lots relative to the Cherokee Village lake"},
-  {src:"Copy%20of%20IMG_0561.jpg", alt:"Mature oaks on the property"},
-  {src:"Copy%20of%20B5B5FB68-09FC-4B8A-BCFE-2EDB64FEA7A5_1_102_o.jpeg", alt:"Paved road leading to the lots"},
-  {src:"Copy%20of%20F17009F3-BE41-4D14-8C24-04BF3C91B1A4_1_102_o.jpeg", alt:"Wooded lot with the paved road visible through the trees"},
-  {src:"Copy%20of%202302E29B-49CF-428B-94EF-9384275BDC5D_1_102_o.jpeg", alt:"Hardwood trees on the lot"},
-  {src:"Copy%20of%2002F10BE3-D9E0-4916-A27D-7FA8F9AD4195_1_102_o.jpeg", alt:"Wooded slope rising from the road"},
-  {src:"Copy%20of%2055E7E76E-C3C1-42C3-9BD3-30DDBFF786CA_1_102_o.jpeg", alt:"Natural forest on the property"},
-  {src:"Copy%20of%20CDAFBAC7-0AB0-4F9B-A9FB-A6049965AEAD_1_102_o.jpeg", alt:"Looking across the wooded lots"},
-  {src:"Copy%20of%20BA712257-55C4-4BCE-8726-74439492CE3B_1_102_o.jpeg", alt:"Oak trees on the lot"}
+  {src:"saginaw-circle-lots-32-33/1.webp", alt:"Wooded homesite on the two adjoining lots"},
+  {src:"saginaw-circle-lots-32-33/2.webp", alt:"Open wooded homesite on Saginaw Circle"},
+  {src:"saginaw-circle-lots-32-33/3.webp", alt:"Aerial map: the two lots on Saginaw Circle near the lake"},
+  {src:"saginaw-circle-lots-32-33/4.webp", alt:"3D aerial view: lots relative to the Cherokee Village lake"},
+  {src:"saginaw-circle-lots-32-33/5.webp", alt:"Mature oaks on the property"},
+  {src:"saginaw-circle-lots-32-33/6.webp", alt:"Paved road leading to the lots"},
+  {src:"saginaw-circle-lots-32-33/7.webp", alt:"Wooded lot with the paved road visible through the trees"},
+  {src:"saginaw-circle-lots-32-33/8.webp", alt:"Hardwood trees on the lot"},
+  {src:"saginaw-circle-lots-32-33/9.webp", alt:"Wooded slope rising from the road"},
+  {src:"saginaw-circle-lots-32-33/10.webp", alt:"Natural forest on the property"},
+  {src:"saginaw-circle-lots-32-33/11.webp", alt:"Looking across the wooded lots"},
+  {src:"saginaw-circle-lots-32-33/12.webp", alt:"Oak trees on the lot"}
 ];
 const base = "/images/";
 let cur = 0;
@@ -329,7 +329,7 @@ const gcount = document.getElementById('gcount');
 photos.forEach((p,i)=>{
   const b = document.createElement('button');
   b.setAttribute('aria-label', 'Show photo ' + (i+1));
-  b.innerHTML = '<img loading="lazy" src="' + base + p.src + '" alt="">';
+  b.innerHTML = '<img loading="lazy" src="' + base + p.src.replace('.webp','-thumb.webp') + '" alt="">';
   b.addEventListener('click', ()=>show(i));
   thumbs.appendChild(b);
 });
@@ -363,6 +363,7 @@ document.getElementById('inquiryForm').addEventListener('submit', function(e){
     })
   }).then(r=>{
     if(!r.ok) throw new Error();
+    if(window.elTrack) elTrack('form-sent');
     form.innerHTML = '<p class="form-ok">✓ Thanks — I\'ll be in touch soon.</p>';
   }).catch(()=>{
     btn.disabled = false; btn.textContent = 'Send inquiry';
@@ -371,6 +372,7 @@ document.getElementById('inquiryForm').addEventListener('submit', function(e){
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+<script src="/click/track.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "beff3cc3fc2e4fa99ac94e5bb295e643"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
