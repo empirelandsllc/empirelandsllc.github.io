@@ -705,11 +705,11 @@
       <div class="contact-info">
         <div class="info-row" style="background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;border-bottom:1px solid var(--line);">
           <div class="ic" style="border-color:var(--brick);">☎</div>
-          <div><h4 style="font-size:1.15rem;">Call or Text Me</h4><p style="font-family:'IBM Plex Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--ink);">(307) 218-7769</p></div>
+          <div><h4 style="font-size:1.15rem;">Call or Text Me</h4><p style="font-family:'IBM Plex Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--ink);"><a href="tel:+13072187769">(307) 218-7769</a></p></div>
         </div>
         <div class="info-row" style="background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:12px;">
           <div class="ic" style="border-color:var(--brick);">✉</div>
-          <div><h4 style="font-size:1.15rem;">Email</h4><p style="font-weight:600;font-size:1.1rem;color:var(--ink);">info@empirelandsllc.com</p></div>
+          <div><h4 style="font-size:1.15rem;">Email</h4><p style="font-weight:600;font-size:1.1rem;color:var(--ink);"><a href="mailto:info@empirelandsllc.com">info@empirelandsllc.com</a></p></div>
         </div>
       </div>
 
@@ -799,7 +799,7 @@
       <p style="color:var(--text-soft);font-size:0.9rem;margin-bottom:16px;">We may update this Terms of Use and Privacy Policy at any time, and changes take effect immediately upon posting. Continued use of the site after changes are posted constitutes acceptance of the updated terms.</p>
 
       <h4 style="font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:8px;color:var(--ink);">12. Contact</h4>
-      <p style="color:var(--text-soft);font-size:0.9rem;">Questions about these terms? Contact Ron Hilo at info@empirelandsllc.com or (307) 218-7769.</p>
+      <p style="color:var(--text-soft);font-size:0.9rem;">Questions about these terms? Contact Ron Hilo at <a href="mailto:info@empirelandsllc.com" style="text-decoration:underline;">info@empirelandsllc.com</a> or <a href="tel:+13072187769" style="text-decoration:underline;">(307) 218-7769</a>.</p>
     </div>
   </div>
 </div>
@@ -931,7 +931,7 @@ const listings = [
   },
   { id:5, slug:"saginaw-circle-32-33", page:"/land/saginaw-circle-lots-32-33/", apn:"280-00099-000 & 280-00100-000", tagline:"2 Adjoining Lots, 1 Price", title:"Two Adjoining Wooded Lots Near the Lake", region:"Ozarks (North AR)", location:"Saginaw Circle, Lots 32 & 33, Cherokee Village, AR", county:"Sharp County", size:0.64, price:"$5,900", zoning:"Residential", status:"For Sale", agentName:"Ron Hilo", agentCompany:"Empire Lands, LLC", paymentUrl:"https://secure.geekpay.io/to/empire-lands-llc/down-payment-249-sharp-ar-apn-280-00099-000100",
     desc:"Two side-by-side wooded homesites in Cherokee Village, about 1,000 ft from a Cherokee Village lake, on a paved road with city water and electric available. Adjoining lots can be used together as one building site. Year-end special through December 31, 2026: $249 down ($150 off the regular $399), then $199/month, with property taxes and SID fees included.",
-    photos:["images/1796243955382_image.png","images/Copy%20of%20IMG_0560.jpg","images/Copy%20of%20GoogleEarth_1.jpg","images/Copy%20of%20GoogleEarth_2.jpg","images/Copy%20of%20IMG_0561.jpg","images/Copy%20of%20B5B5FB68-09FC-4B8A-BCFE-2EDB64FEA7A5_1_102_o.jpeg","images/Copy%20of%20F17009F3-BE41-4D14-8C24-04BF3C91B1A4_1_102_o.jpeg","images/Copy%20of%202302E29B-49CF-428B-94EF-9384275BDC5D_1_102_o.jpeg","images/Copy%20of%2002F10BE3-D9E0-4916-A27D-7FA8F9AD4195_1_102_o.jpeg","images/Copy%20of%2055E7E76E-C3C1-42C3-9BD3-30DDBFF786CA_1_102_o.jpeg","images/Copy%20of%20CDAFBAC7-0AB0-4F9B-A9FB-A6049965AEAD_1_102_o.jpeg","images/Copy%20of%20BA712257-55C4-4BCE-8726-74439492CE3B_1_102_o.jpeg"],
+    photos:["images/saginaw-circle-lots-32-33/1.webp","images/saginaw-circle-lots-32-33/2.webp","images/saginaw-circle-lots-32-33/3.webp","images/saginaw-circle-lots-32-33/4.webp","images/saginaw-circle-lots-32-33/5.webp","images/saginaw-circle-lots-32-33/6.webp","images/saginaw-circle-lots-32-33/7.webp","images/saginaw-circle-lots-32-33/8.webp","images/saginaw-circle-lots-32-33/9.webp","images/saginaw-circle-lots-32-33/10.webp","images/saginaw-circle-lots-32-33/11.webp","images/saginaw-circle-lots-32-33/12.webp"],
     details:[
       { label:"APNs", value:"280-00099-000 and 280-00100-000" },
       { label:"Address", value:"Saginaw Circle, Lots 32 & 33, Cherokee Village, AR 72529" },
@@ -1201,6 +1201,7 @@ document.getElementById('buyerListForm').addEventListener('submit', function(e){
   mlSubscribe(name, email, 'Website - home page').then(j => {
     if(j && j.success === false){ btn.disabled = false; btn.textContent = 'Send Me Deals'; msg.textContent = 'Something went wrong. Please try again.'; return; }
     this.style.display = 'none';
+    if(window.elTrack) elTrack('signup');
     msg.textContent = "✓ You're on the list. Watch your inbox for new land deals.";
   }).catch(() => { btn.disabled = false; btn.textContent = 'Send Me Deals'; msg.textContent = 'Connection problem. Please try again.'; });
 });
@@ -1219,6 +1220,7 @@ function submitToFormspree(formEl, data, successText){
   })
     .then(res => {
       if(res.ok){
+        if(window.elTrack) elTrack('form-sent/' + formEl.id);
         formEl.innerHTML = `<p style="padding:20px;background:var(--white);border:1px solid var(--moss);border-radius:var(--radius);color:var(--moss-dark);font-weight:700;text-align:center;">✓ ${successText}</p>`;
       } else {
         throw new Error('Submission failed');
@@ -1407,6 +1409,7 @@ faqFilters.querySelectorAll('.filter-chip').forEach(chip=>{
 
 renderFaqs();
 </script>
+<script src="/click/track.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "beff3cc3fc2e4fa99ac94e5bb295e643"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
